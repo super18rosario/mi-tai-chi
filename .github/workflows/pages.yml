@@ -21,7 +21,9 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p site
-          cp index.html manifest.webmanifest icon.svg sw.js site/
+          cp index.html manifest.webmanifest icon.svg sw.js demo-3d.html site/
+          cp -r demo3d-assets site/
+          for i in {0..8}; do test -s "site/demo3d-assets/part-$i.txt" || exit 1; done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
